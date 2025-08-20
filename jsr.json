@@ -1,0 +1,5 @@
+{
+  "name": "@scope/your-package-name",
+  "version": "1.0.0",
+  "exports": "./src/index.ts"
+}
