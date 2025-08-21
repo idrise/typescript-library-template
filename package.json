@@ -1,11 +1,15 @@
 {
-  "name": "your-package-name",
-  "version": "1.0.0",
+  "$schema": "https://www.schemastore.org/npmpackagejsonlintrc.json",
+  "name": "@idrise/jsr-and-npm-library-template",
+  "version": "0.0.1",
   "description": "A TypeScript library template.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "exports": {
     ".": {
       "import": {
@@ -22,14 +26,13 @@
     "dist"
   ],
   "scripts": {
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run --reporter=dot",
+    "test:watch": "vitest run --reporter=dot --watch",
     "build": "tsup",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "docs": "typedoc --entryPointStrategy expand ./src",
+    "lint": "biome check --fix",
+    "docs": "typedoc --entryPointStrategy expand ./src --out dist/docs",
     "prepublishOnly": "npm run build",
-    "postversion": "node scripts/sync-version.js"
+    "postversion": "node --experimental-strip-types scripts/sync-version.ts"
   },
   "repository": {
     "type": "git",
@@ -40,28 +43,28 @@
     "library",
     "template"
   ],
-  "author": "",
+  "author": "Idris Elliott",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/idrise/jsr-and-npm-library-template/issues"
   },
   "homepage": "https://github.com/idrise/jsr-and-npm-library-template#readme",
   "devDependencies": {
-    "@types/node": "^20.11.17",
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^7.0.0",
-    "eslint": "^8.56.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-jsdoc": "^48.2.0",
-    "prettier": "^3.2.5",
-    "tsup": "^8.0.2",
-    "typedoc": "^0.25.8",
-    "typescript": "^5.3.3",
-    "vitest": "^1.2.2"
+    "@biomejs/biome": "2.2.0",
+    "@types/node": "^24.3.0",
+    "tsup": "^8.5.0",
+    "typedoc": "^0.28.10",
+    "typescript": "5.5.4",
+    "vitest": "^3.2.4"
   },
   "tsup": {
-    "entry": ["src/index.ts"],
-    "format": ["esm", "cjs"],
+    "entry": [
+      "src/index.ts"
+    ],
+    "format": [
+      "esm",
+      "cjs"
+    ],
     "dts": true,
     "splitting": false,
     "sourcemap": true,
