@@ -1,5 +1,5 @@
 {
-  "$schema": "https://www.schemastore.org/npmpackagejsonlintrc.json",
+  "$schema": "https://json.schemastore.org/package",
   "name": "@idrise/jsr-and-npm-library-template",
   "version": "0.0.1",
   "description": "A TypeScript library template.",
