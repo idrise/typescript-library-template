@@ -18,11 +18,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
-          registry-url: 'https://registry.npmjs.org'
+          node-version-file: "package.json"
+          check-latest: true
+          registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Test
         run: npm test
@@ -30,26 +31,38 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Get package name and version
-        id: package
-        uses: ananthv/npm-pkg@v1
+      # ❗ Use the directory, not the file. This action only outputs current-version.
+      - name: Get package version
+        id: package-version
+        uses: martinbeentjes/npm-get-version-action@v1.3.1
         with:
-          path: ./package.json
+          path: . # directory that contains package.json
+
+      # Grab the package name (the action does not provide it)
+      - name: Get package name
+        id: package-name
+        shell: bash
+        run: |
+          echo "name=$(node -p \"require('./package.json').name\")" >> "$GITHUB_OUTPUT"
 
       - name: Check if version is published to NPM
         id: npm-check
         run: |
-          if npm view ${{ steps.package.outputs.name }}@${{ steps.package.outputs.version }} >/dev/null 2>&1; then
-            echo "Version ${{ steps.package.outputs.version }} is already published to NPM. Skipping."
-            echo "published=true" >> $GITHUB_OUTPUT
+          PKG="${{ steps.package-name.outputs.name }}"
+          VER="${{ steps.package-version.outputs.current-version }}"
+          if npm view "$PKG@$VER" >/dev/null 2>&1; then
+            echo "Version $VER is already published to NPM. Skipping."
+            echo "published=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Version ${{ steps.package.outputs.version }} is not yet published to NPM. Proceeding."
-            echo "published=false" >> $GITHUB_OUTPUT
+            echo "Version $VER is not yet published to NPM. Proceeding."
+            echo "published=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Publish to NPM
         if: steps.npm-check.outputs.published == 'false'
         run: npm publish --provenance --access public
 
+      # --- JSR publish ---
+      # Ensure your JSR package is linked to this GitHub repo in JSR settings to allow OIDC publishing.
       - name: Publish to JSR
         run: npx jsr publish
