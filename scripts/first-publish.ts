@@ -10,7 +10,7 @@
  * ```
  */
 
-import { $ } from "zx";
+import { $ } from 'zx';
 
 await $`npm config set registry https://registry.npmjs.org/`;
 await $`npm login`;
