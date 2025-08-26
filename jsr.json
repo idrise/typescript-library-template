@@ -1,5 +1,5 @@
 {
-  "name": "@idrise/jsr-and-npm-library-template",
+  "name": "not-set",
   "version": "0.0.1",
   "exports": "./src/index.ts",
   "publish": {

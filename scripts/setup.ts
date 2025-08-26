@@ -5,8 +5,9 @@ import { resolve } from 'node:path';
 import inquirer from 'inquirer';
 import { $ } from 'zx';
 
-/** Interactive setup for configuring project metadata and initial publishing. */
+export const sh: typeof $ = $({ stdio: ['inherit', 'inherit', 'inherit'] });
 
+/** Interactive setup for configuring project metadata and initial publishing. */
 const PACKAGE_FILE = 'package.json' as const;
 const JSR_FILE = 'jsr.json' as const;
 
@@ -71,6 +72,8 @@ const modifyJsonFile = async <T extends Record<string, unknown>>(
   const json = JSON.parse(await readFile(filePath, 'utf8')) as T;
   const updated = transform(json);
   await writeFile(filePath, `${JSON.stringify(updated, null, 2)}\n`);
+  // Use Biome to format the JSON file
+  await sh`biome format ${filePath}`;
   return updated;
 };
 
@@ -112,10 +115,11 @@ const initialPublish = async (): Promise<void> => {
   console.log(
     'Starting initial publish to NPM and JSR. You may be prompted to log in.',
   );
-  await $`npm config set registry https://registry.npmjs.org/`;
-  await $`npm login`;
-  await $`npm publish --access public`;
-  await $`npx jsr publish`;
+  // These are interactive prompts so we configure zx accordingly
+  await sh`npm config set registry https://registry.npmjs.org/`;
+  await sh`npm login`;
+  await sh`npm publish --access public`;
+  await sh`npx jsr publish`;
 };
 
 /**
@@ -126,7 +130,7 @@ const main = async (): Promise<void> => {
     const packageJson = JSON.parse(
       await readFile(resolve(process.cwd(), PACKAGE_FILE), 'utf8'),
     ) as PackageJson;
-    if (packageJson.name && packageJson.name !== '') {
+    if (packageJson.name && packageJson.name !== 'not-set') {
       console.log('Project already initialized; skipping setup.');
       return;
     }
