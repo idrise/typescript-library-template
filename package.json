@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "@idrise/jsr-and-npm-library-template",
+  "name": "not-set",
   "version": "0.0.1",
   "description": "A TypeScript library template.",
   "type": "module",
@@ -31,13 +31,13 @@
     "build": "tsup",
     "lint": "biome check --fix",
     "format": "biome format --write",
+    "setup": "node --experimental-strip-types scripts/setup.ts",
     "docs": "typedoc --entryPointStrategy expand ./src --out dist/docs",
-    "prepublishOnly": "npm run build",
-    "postversion": "node --experimental-strip-types scripts/sync-version.ts"
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/idrise/jsr-and-npm-library-template.git"
+    "url": "git+https://github.com/idrise/greeting.git"
   },
   "keywords": [
     "typescript",
@@ -47,13 +47,14 @@
   "author": "Idris Elliott",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/idrise/jsr-and-npm-library-template/issues"
+    "url": "https://github.com/idrise/greeting/issues"
   },
-  "homepage": "https://github.com/idrise/jsr-and-npm-library-template#readme",
+  "homepage": "https://github.com/idrise/greeting#readme",
   "devDependencies": {
     "@biomejs/biome": "^2.2.2",
+    "@types/inquirer": "^9.0.9",
     "@types/node": "^24.3.0",
-    "dnt": "^1.3.0",
+    "inquirer": "^12.9.4",
     "tsup": "^8.5.0",
     "typedoc": "^0.28.10",
     "typescript": "5.5.4",

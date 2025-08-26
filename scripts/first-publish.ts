@@ -15,6 +15,3 @@ import { $ } from 'zx';
 await $`npm config set registry https://registry.npmjs.org/`;
 await $`npm login`;
 await $`npm publish --access public`;
-
-// Now do the initial publish for jsr.io
-await $`npx jsr publish`;
