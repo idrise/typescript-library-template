@@ -62,8 +62,3 @@ jobs:
       - name: Publish to NPM
         if: steps.npm-check.outputs.published == 'false'
         run: npm publish --provenance --access public
-
-      # --- JSR publish ---
-      # Ensure your JSR package is linked to this GitHub repo in JSR settings to allow OIDC publishing.
-      - name: Publish to JSR
-        run: npx jsr publish
